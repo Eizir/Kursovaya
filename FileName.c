@@ -85,7 +85,7 @@ static int process_stream(const char *filename, double low, double high, size_t 
     size_t line_no = 0, accepted = 0, rejected = 0;
     double fifo[MAX_WINDOW]; size_t fifo_count = 0, fifo_pos = 0; double fifo_sum = 0;
     char line[256];
-    printf("\nФайл: %s | интервал X=[%.4f; %.4f]\n", filename, low, high);
+    printf("\nФайл: %s | интервал Q=[%.4f; %.4f]\n", filename, low, high);
     while (fgets(line, sizeof line, f)) {
         line_no++;
         char *p=line; while (*p==' '||*p=='\t') p++;
@@ -96,7 +96,7 @@ static int process_stream(const char *filename, double low, double high, size_t 
         }
         double q=calculate_q(value); State s=control(q);
         accepted++; print_measurement(value,q,s); stats_add(&all,q);
-        if (value >= low && value <= high) stats_add(&in_range,q);
+        if (q >= low && q <= high) stats_add(&in_range,q);
         if (fifo_window>0) {
             if (fifo_count < fifo_window) {
                 fifo[fifo_count++]=q; fifo_sum += q;
@@ -112,7 +112,7 @@ static int process_stream(const char *filename, double low, double high, size_t 
     puts("\n--- Итог ---");
     printf("Обработано корректных: %zu; пропущено: %zu\n", accepted, rejected);
     puts("Статистика всех измерений:"); stats_print(&all);
-    puts("Статистика Q для X в заданном интервале:"); stats_print(&in_range);
+    puts("Статистика Q в заданном интервале:"); stats_print(&in_range);
     return 1;
 }
 
@@ -143,9 +143,9 @@ int main(void) {
             if (!fgets(filename,sizeof filename,stdin)) continue;
             filename[strcspn(filename,"\r\n")]=0;
             if (!filename[0]) { puts("Имя файла пустое."); continue; }
-            if (!read_double_prompt("Нижняя граница интервала X: ",&low) ||
-                !read_double_prompt("Верхняя граница интервала X: ",&high) ||
-                low<=53.0 || high<low) { puts("Интервал некорректен: требуется 53 < lower <= upper."); continue; }
+            if (!read_double_prompt("Нижняя граница интервала Q: ",&low) ||
+                !read_double_prompt("Верхняя граница интервала Q: ",&high) ||
+                high<low) { puts("Интервал некорректен: требуется lower <= upper."); continue; }
             printf("Размер FIFO-окна (0 — отключить, 1..%d): ",MAX_WINDOW);
             if (!fgets(choice,sizeof choice,stdin)) continue;
             w=strtol(choice,NULL,10);
