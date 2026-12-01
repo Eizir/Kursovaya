@@ -1,0 +1,11 @@
+<mxfile host="app.diagrams.net"><diagram name="X-Q-CONTROL-STATE"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="a" value="Ввод X" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="120" height="50" as="geometry"/></mxCell>
+<mxCell id="b" value="Проверка X &gt; 53" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="220" y="35" width="130" height="70" as="geometry"/></mxCell>
+<mxCell id="c" value="Вычислить Q=f(X)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="40" width="140" height="50" as="geometry"/></mxCell>
+<mxCell id="d" value="CONTROL: Q &lt; 30 / Q ≤ 70 / иначе" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="630" y="25" width="170" height="85" as="geometry"/></mxCell>
+<mxCell id="e" value="STATE: НИЗКИЙ / НОРМА / ВЫСОКИЙ" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="880" y="40" width="210" height="55" as="geometry"/></mxCell>
+<mxCell id="l1" edge="1" parent="1" source="a" target="b" style="endArrow=block;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="l2" edge="1" parent="1" source="b" target="c" style="endArrow=block;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="l3" edge="1" parent="1" source="c" target="d" style="endArrow=block;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="l4" edge="1" parent="1" source="d" target="e" style="endArrow=block;html=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>
