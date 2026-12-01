@@ -41,24 +41,7 @@ Q(X)=\begin{cases}
 ## Блок-схема преобразования X → f(X) → Q → CONTROL → STATE
 
 
-```mermaid
-flowchart TD
- A([Начало]) --> B[/Ввод X/]
- B --> C{X > 53?}
- C -- Нет --> D[Сообщить об ошибке и повторить ввод]
- D --> B
- C -- Да --> E[Вычислить Q = f(X)]
- E --> F{Q < 30?}
- F -- Да --> G[STATE = НИЗКИЙ, код 0]
- F -- Нет --> H{Q <= 70?}
- H -- Да --> I[STATE = НОРМА, код 1]
- H -- Нет --> J[STATE = ВЫСОКИЙ, код 2]
- G --> K[/Вывести X, Q, STATE/]
- I --> K
- J --> K
- K --> L([Конец])
-```
-
+<img width="212" height="597" alt="Блок-схема преобразования X-Q-CONTROL-STATE" src="https://github.com/user-attachments/assets/53793275-5f19-470d-98c7-80d9e5509de6" />
 
 
 ## Ручные тесты
