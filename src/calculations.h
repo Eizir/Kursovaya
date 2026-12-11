@@ -10,9 +10,18 @@
 
 typedef enum { STATE_LOW = 0, STATE_NORMAL = 1 } State;
 
+/* 1 - X допустим для расчёта Q, 0 - нет. */
 int validate_x(double x);
+
+/* Текст причины, по которой X не подходит; NULL, если X допустим. */
 const char *x_error(double x);
-int compute_q(double x, double *q);
+
+/* Q по формуле варианта. Для недопустимого X возвращает NAN. */
+double compute_q(double x);
+
+/* Q < LCL - ТРЕВОГА, иначе НОРМА. */
 State control(double q);
+
 const char *state_name(State s);
+
 #endif

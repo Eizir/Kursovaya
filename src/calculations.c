@@ -16,17 +16,15 @@ int validate_x(double x)
     return x_error(x) == NULL;
 }
 
-int compute_q(double x, double *q)
+double compute_q(double x)
 {
-    if (q == NULL || !validate_x(x))
-        return -1;
+    if (!validate_x(x))
+        return NAN;
     if (x < X_BOUND_1)
-        *q = 4.0 * log(x - 53.0) + 15.0;
-    else if (x <= X_BOUND_2)
-        *q = (x - 67.5) * (x - 67.5) / 5.0 + 45.0;
-    else
-        *q = 2.0 * (x - 80.0) + 60.0;
-    return 0;
+        return 4.0 * log(x - X_LOG_LIMIT) + 15.0;
+    if (x <= X_BOUND_2)
+        return (x - 67.5) * (x - 67.5) / 5.0 + 45.0;
+    return 2.0 * (x - 80.0) + 60.0;
 }
 
 State control(double q)
