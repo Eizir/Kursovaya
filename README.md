@@ -67,14 +67,7 @@ Q[] → заданный интервал → STATISTICS:
 - Статус самого X (штатный режим или отклонение) печатается отдельно и на состояние по Q не влияет.
 - Тесты и сравнение с ручным расчётом: см. `TESTS.md` и `tests/test_calculations.c`.
 
-## Сборка и запуск
 
-```sh
-gcc -std=c11 -Wall -Wextra -Wpedantic src/*.c -lm -o reactor
-./reactor
-```
-
-В Visual Studio открыть `Kursovaya.slnx` и запустить проект.
 
 ## Информация о разработчике
 
